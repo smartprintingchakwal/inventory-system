@@ -1,0 +1,1207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DreamArts ERP - Modern Look</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Chart.js for data visualization -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Link to your custom CSS file -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Link to responsive CSS file -->
+  <link rel="stylesheet" href="responsive.css">
+</head>
+<body class="bg-gray-100 text-gray-800 flex min-h-screen font-['Inter',_sans-serif]">
+
+  <!-- Mobile Menu Toggle Button -->
+  <button class="mobile-menu-toggle mobile-only" onclick="toggleMobileMenu()">
+    <i data-lucide="menu" class="w-6 h-6"></i>
+  </button>
+
+  <!-- Mobile Overlay for Sidebar -->
+  <div class="mobile-overlay" onclick="closeMobileMenu()"></div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar-format w-64 bg-white text-gray-800 p-4 flex flex-col border-r border-gray-200">
+    <!-- Mobile Close Button -->
+    <button class="mobile-close-btn mobile-only absolute top-4 right-4 z-50" onclick="closeMobileMenu()">
+      <i data-lucide="x" class="w-6 h-6"></i>
+    </button>
+    
+    <div class="sidebar-header">
+      <div class="flex items-center gap-3 px-2">
+        <div class="bg-indigo-600 rounded-full h-8 w-8 flex items-center justify-center">
+          <span class="text-white font-bold">DA</span>
+        </div>
+        <span class="font-semibold text-lg text-gray-900">DreamArts ERP</span>
+      </div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav class="sidebar-nav space-y-2">
+      <button class="tab-active flex items-center gap-3 py-2 px-3 rounded-lg text-left hover:bg-gray-100 transition-colors" data-tab="dashboard">
+        <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+        <span>Dashboard</span>
+      </button>
+      <button class="flex items-center gap-3 py-2 px-3 rounded-lg text-left hover:bg-gray-100 transition-colors" data-tab="sales">
+        <i data-lucide="trending-up" class="w-5 h-5"></i>
+        <span>Sales</span>
+      </button>
+      <button class="flex items-center gap-3 py-2 px-3 rounded-lg text-left hover:bg-gray-100 transition-colors" data-tab="purchases">
+        <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+        <span>Purchases</span>
+      </button>
+      <button class="flex items-center gap-3 py-2 px-3 rounded-lg text-left hover:bg-gray-100 transition-colors" data-tab="inventory">
+        <i data-lucide="package" class="w-5 h-5"></i>
+        <span>Inventory</span>
+      </button>
+      <button class="flex items-center gap-3 py-2 px-3 rounded-lg text-left hover:bg-gray-100 transition-colors" data-tab="products">
+        <i data-lucide="layers-3" class="w-5 h-5"></i>
+        <span>Products (BOMs)</span>
+      </button>
+      <button class="flex items-center gap-3 py-2 px-3 rounded-lg text-left hover:bg-gray-100 transition-colors" data-tab="expenses">
+        <i data-lucide="wallet" class="w-5 h-5"></i>
+        <span>Expenses</span>
+      </button>
+      <button class="flex items-center gap-3 py-2 px-3 rounded-lg text-left hover:bg-gray-100 transition-colors" data-tab="assets">
+        <i data-lucide="box" class="w-5 h-5"></i>
+        <span>Assets</span>
+      </button>
+      <button class="flex items-center gap-3 py-2 px-3 rounded-lg text-left hover:bg-gray-100 transition-colors" data-tab="accounts">
+        <i data-lucide="dollar-sign" class="w-5 h-5"></i>
+        <span>Accounts</span>
+      </button>
+      <button class="flex items-center gap-3 py-2 px-3 rounded-lg text-left hover:bg-gray-100 transition-colors" data-tab="pnl">
+        <i data-lucide="line-chart" class="w-5 h-5"></i>
+        <span>P&L</span>
+      </button>
+      <!-- New Balances Tab -->
+      <button class="flex items-center gap-3 py-2 px-3 rounded-lg text-left hover:bg-gray-100 transition-colors" data-tab="balances">
+        <i data-lucide="wallet" class="w-5 h-5"></i>
+        <span>Balances</span>
+      </button>
+      <div class="border-t border-gray-200 mt-4 pt-4"></div>
+      <button class="flex items-center gap-3 py-2 px-3 rounded-lg text-left hover:bg-gray-100 transition-colors" data-tab="users">
+        <i data-lucide="users" class="w-5 h-5"></i>
+        <span>Users</span>
+      </button>
+      <button class="flex items-center gap-3 py-2 px-3 rounded-lg text-left hover:bg-gray-100 transition-colors" data-tab="roles">
+        <i data-lucide="key" class="w-5 h-5"></i>
+        <span>Roles</span>
+      </button>
+    </nav>
+    
+    <!-- User and Logout -->
+    <div class="sidebar-footer px-2">
+      <div class="flex items-center gap-2">
+        <i data-lucide="user-circle" class="w-8 h-8 text-gray-400"></i>
+        <div class="text-sm">
+          <div class="font-medium" id="current-user-name"></div>
+          <div class="text-gray-500" id="current-user-role"></div>
+        </div>
+      </div>
+      <button id="logout-btn" class="mt-4 w-full flex items-center justify-center gap-2 py-2 px-4 rounded-lg text-sm bg-gray-200 hover:bg-gray-300 transition-colors">
+        <i data-lucide="log-out" class="w-4 h-4"></i>
+        <span>Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-6 space-y-6 overflow-y-auto">
+    
+    <!-- Bill Image Modal -->
+    <div id="bill-image-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold">Bill Image</h2>
+                <button onclick="closeBillImage()" class="text-gray-400 hover:text-gray-600 transition-colors">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <img id="bill-image" src="" alt="Bill Preview" class="w-full h-auto" />
+        </div>
+    </div>
+    
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="fade">
+      <h1 class="text-2xl font-bold mb-6">Dashboard</h1>
+      <!-- Stats Cards -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-sm font-medium text-gray-500">Sales (This Month)</p>
+              <p class="text-2xl font-bold text-gray-900 mt-1" id="total-sales">Rs. 0</p>
+              <p class="text-xs text-gray-500 mt-1" id="sales-trend"></p>
+            </div>
+            <div class="p-3 bg-indigo-50 rounded-full text-indigo-600">
+              <i data-lucide="trending-up" class="w-6 h-6"></i>
+            </div>
+          </div>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-sm font-medium text-gray-500">Purchases (This Month)</p>
+              <p class="text-2xl font-bold text-gray-900 mt-1" id="total-purchases">Rs. 0</p>
+              <p class="text-xs text-gray-500 mt-1" id="purchases-trend"></p>
+            </div>
+            <div class="p-3 bg-red-50 rounded-full text-red-600">
+              <i data-lucide="shopping-cart" class="w-6 h-6"></i>
+            </div>
+          </div>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-sm font-medium text-gray-500">Expenses (This Month)</p>
+              <p class="text-2xl font-bold text-gray-900 mt-1" id="total-expenses">Rs. 0</p>
+              <p class="text-xs text-gray-500 mt-1" id="expenses-trend"></p>
+            </div>
+            <div class="p-3 bg-yellow-50 rounded-full text-yellow-600">
+              <i data-lucide="wallet" class="w-6 h-6"></i>
+            </div>
+          </div>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-sm font-medium text-gray-500">Net Profit (This Month)</p>
+              <p class="text-2xl font-bold text-gray-900 mt-1" id="net-profit">Rs. 0</p>
+              <p class="text-xs text-gray-500 mt-1" id="profit-trend"></p>
+            </div>
+            <div class="p-3 bg-green-50 rounded-full text-green-600">
+              <i data-lucide="line-chart" class="w-6 h-6"></i>
+            </div>
+          </div>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-sm font-medium text-gray-500">Cash Balance</p>
+              <p class="text-2xl font-bold text-gray-900 mt-1" id="cash-balance">Rs. 0</p>
+              <p class="text-xs text-gray-500 mt-1" id="cash-trend"></p>
+            </div>
+            <div class="p-3 bg-purple-50 rounded-full text-purple-600">
+              <i data-lucide="dollar-sign" class="w-6 h-6"></i>
+            </div>
+          </div>
+        </div>
+        
+        <!-- New KPI Cards -->
+        <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-sm font-medium text-gray-500">Total Receivables</p>
+              <p class="text-2xl font-bold text-gray-900 mt-1" id="total-receivables">Rs. 0</p>
+              <p class="text-xs text-gray-500 mt-1" id="receivables-trend"></p>
+            </div>
+            <div class="p-3 bg-orange-50 rounded-full text-orange-600">
+              <i data-lucide="users" class="w-6 h-6"></i>
+            </div>
+          </div>
+        </div>
+        
+        <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-sm font-medium text-gray-500">Total Payables</p>
+              <p class="text-2xl font-bold text-gray-900 mt-1" id="total-payables">Rs. 0</p>
+              <p class="text-xs text-gray-500 mt-1" id="payables-trend"></p>
+            </div>
+            <div class="p-3 bg-red-50 rounded-full text-red-600">
+              <i data-lucide="shopping-cart" class="w-6 h-6"></i>
+            </div>
+          </div>
+        </div>
+        
+        <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-sm font-medium text-gray-500">Inventory Value</p>
+              <p class="text-2xl font-bold text-gray-900 mt-1" id="inventory-value">Rs. 0</p>
+              <p class="text-xs text-gray-500 mt-1" id="inventory-trend"></p>
+            </div>
+            <div class="p-3 bg-blue-50 rounded-full text-blue-600">
+              <i data-lucide="package" class="w-6 h-6"></i>
+            </div>
+          </div>
+        </div>
+        
+        <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-sm font-medium text-gray-500">Total Assets</p>
+              <p class="text-2xl font-bold text-gray-900 mt-1" id="total-assets">Rs. 0</p>
+              <p class="text-xs text-gray-500 mt-1" id="assets-trend"></p>
+            </div>
+            <div class="p-3 bg-purple-50 rounded-full text-purple-600">
+              <i data-lucide="box" class="w-6 h-6"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Charts Section -->
+      <div class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Sales Trend Chart with Filters -->
+        <div class="bg-white rounded-xl border border-gray-200 p-6">
+          <div class="flex justify-between items-center mb-4">
+            <h2 class="text-xl font-bold text-gray-800">Sales Trend</h2>
+            <div class="flex gap-2">
+              <button id="daily-filter" class="px-3 py-1 text-sm bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition-colors filter-btn active" data-period="daily">Daily</button>
+              <button id="weekly-filter" class="px-3 py-1 text-sm bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300 transition-colors filter-btn" data-period="weekly">Weekly</button>
+              <button id="monthly-filter" class="px-3 py-1 text-sm bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300 transition-colors filter-btn" data-period="monthly">Monthly</button>
+            </div>
+          </div>
+          <canvas id="sales-chart" width="400" height="250"></canvas>
+        </div>
+
+        <!-- P&L Summary Card -->
+        <div class="bg-white rounded-xl border border-gray-200 p-6">
+          <h2 class="text-xl font-bold text-gray-800 mb-4">Profit & Loss Summary (This Month)</h2>
+          <div class="space-y-3">
+            <div class="flex justify-between items-center">
+              <span class="text-gray-600">Total Sales:</span>
+              <span class="font-bold text-gray-900" id="dashboard-pnl-sales">Rs. 0</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-gray-600">COGS:</span>
+              <span class="font-bold text-gray-900" id="dashboard-pnl-cogs">Rs. 0</span>
+            </div>
+            <div class="border-t border-gray-200 pt-2 flex justify-between items-center">
+              <span class="font-semibold">Gross Profit:</span>
+              <span class="font-bold text-green-600" id="dashboard-pnl-gross-profit">Rs. 0</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-gray-600">Operating Expenses:</span>
+              <span class="font-bold text-gray-900" id="dashboard-pnl-operating-expenses">Rs. 0</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-gray-600">Depreciation:</span>
+              <span class="font-bold text-gray-900" id="dashboard-pnl-depreciation">Rs. 0</span>
+            </div>
+            <div class="border-t border-gray-200 pt-2 flex justify-between items-center">
+              <span class="font-semibold">Total Expenses:</span>
+              <span class="font-bold text-red-600" id="dashboard-pnl-total-expenses">Rs. 0</span>
+            </div>
+            <div class="border-t-2 border-indigo-600 pt-3 flex justify-between items-center">
+              <span class="text-lg font-bold">Net Profit:</span>
+              <span class="text-lg font-bold" id="dashboard-pnl-net-profit">Rs. 0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+    </section>
+
+    <!-- Sales Section -->
+    <section id="sales" class="hidden fade"> 
+      <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold">Sales</h1>
+        <div class="flex items-center gap-4">
+        <input type="text" id="sales-search" placeholder="🔍 Search Sales..." class="form-input w-64">
+        <button class="bg-indigo-600 text-white rounded-lg px-4 py-2 hover:bg-indigo-700 transition-colors" onclick="showSaleModal()">Add New Sale</button>
+        <button class="bg-green-600 text-white rounded-lg px-4 py-2 hover:bg-green-700 transition-colors" onclick="handleReportExports()">Export Sales Report</button>
+      </div>
+    </div>
+      <!-- Table for Sales -->
+      <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-200 overflow-x-auto">
+        <table class="w-full text-sm text-left text-gray-500">
+          <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+            <tr>
+              <th scope="col" class="px-6 py-3">Date</th>
+              <th scope="col" class="px-6 py-3">Customer</th>
+              <th scope="col" class="px-6 py-3">Product</th>
+              <th scope="col" class="px-6 py-3">Quantity</th>
+              <th scope="col" class="px-6 py-3">Price</th>
+              <th scope="col" class="px-6 py-3">Amount</th>
+              <th scope="col" class="px-6 py-3">Received</th>
+              <th scope="col" class="px-6 py-3">Balance</th>
+              <th scope="col" class="px-6 py-3">Status</th>
+              <th scope="col" class="px-6 py-3">Actions</th>
+              <th scope="col" class="px-6 py-3">COGS</th>
+            </tr>
+          </thead>
+          <tbody id="sales-table-body">
+            <!-- Sales rows will be rendered here -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Purchases Section -->
+    <section id="purchases" class="hidden fade">
+      <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold">Purchases</h1>
+        <div class="flex items-center gap-4">
+          <input type="text" id="purchases-search" placeholder="🔍 Search purchases..." class="form-input w-64">
+          <button class="bg-indigo-600 text-white rounded-lg px-4 py-2 hover:bg-indigo-700 transition-colors" onclick="showPurchaseModal()">Add New Purchase</button>
+          <button class="bg-green-600 text-white rounded-lg px-4 py-2 hover:bg-green-700 transition-colors" onclick="handlePurchasesReportExports()">Export Purchases Report</button>
+        </div>
+      </div>
+      <!-- Table for Purchases -->
+      <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-200 overflow-x-auto">
+        <table class="w-full text-sm text-left text-gray-500">
+          <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+            <tr>
+              <th scope="col" class="px-6 py-3">Date</th>
+              <th scope="col" class="px-6 py-3">Supplier</th>
+              <th scope="col" class="px-6 py-3">Material</th>
+              <th scope="col" class="px-6 py-3">Qty</th>
+              <th scope="col" class="px-6 py-3">Rate</th>
+              <th scope="col" class="px-6 py-3">Amount</th>
+              <th scope="col" class="px-6 py-3">Paid</th>
+              <th scope="col" class="px-6 py-3">Balance</th>
+              <th scope="col" class="px-6 py-3">Status</th>
+              <th scope="col" class="px-6 py-3">Bill</th>
+              <th scope="col" class="px-6 py-3">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="purchases-table-body">
+            <!-- Purchase rows will be rendered here -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Inventory Section -->
+    <section id="inventory" class="hidden fade">
+      <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold">Inventory</h1>
+        <div class="flex items-center gap-4">
+          <input type="text" id="inventory-search" placeholder="🔍 Search inventory..." class="form-input w-64">
+          <button class="bg-indigo-600 text-white rounded-lg px-4 py-2 hover:bg-indigo-700 transition-colors" onclick="showAdjustmentModal()">Inventory Adjustment</button>
+        </div>
+      </div>
+      <!-- Table for Inventory -->
+      <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-200 overflow-x-auto">
+        <table class="w-full text-sm text-left text-gray-500">
+          <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+            <tr>
+              <th scope="col" class="px-6 py-3">Material</th>
+              <th scope="col" class="px-6 py-3">Opening</th>
+              <th scope="col" class="px-6 py-3">Current</th>
+              <th scope="col" class="px-6 py-3">Avg Rate</th>
+              <th scope="col" class="px-6 py-3">Total Value</th>
+              <th scope="col" class="px-6 py-3">Lots (qty@rate)</th>
+              <th scope="col" class="px-6 py-3">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="inventory-table-body">
+            <!-- Inventory rows will be rendered here -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+   
+    <!-- inventory adjustment form -->
+<div id="adjustment-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-xl font-bold" id="adjustment-modal-title">New Inventory Adjustment</h2>
+        <button onclick="closeModal('adjustment-modal')" class="text-gray-400 hover:text-gray-600 transition-colors">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+      <form id="inventory-adjustment-form" class="space-y-4">
+        <div>
+          <label for="adjustment-date" class="form-label">Date</label>
+          <input type="date" id="adjustment-date" name="date" class="form-input" required>
+        </div>
+        <div>
+          <label for="adjustment-material" class="form-label">Material</label>
+          <select id="adjustment-material" name="material" class="form-select" required></select>
+        </div>
+        <div>
+          <label for="adjustment-type" class="form-label">Adjustment Type</label>
+          <select id="adjustment-type" name="type" class="form-select" required>
+            <option value="increase">Increase Stock (+)</option>
+            <option value="decrease">Decrease Stock (-)</option>
+          </select>
+        </div>
+        <div>
+          <label for="adjustment-qty" class="form-label">Quantity</label>
+          <input type="number" step="0.01" id="adjustment-qty" name="quantity" class="form-input" required>
+        </div>
+        <div>
+          <label for="adjustment-reason" class="form-label">Reason</label>
+          <textarea id="adjustment-reason" name="reason" class="form-input" rows="3" placeholder="e.g., Physical count correction, damaged goods"></textarea>
+        </div>
+        <button type="submit" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-lg font-medium hover:bg-indigo-700 transition-colors">Save Adjustment</button>
+      </form>
+    </div>
+  </div>
+    
+    <!-- Products (BOMs) Section -->
+    <section id="products" class="hidden fade">
+      <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold">Products (BOMs)</h1>
+        <div class="flex items-center gap-4">
+          <input type="text" id="bom-search" placeholder="🔍 Search BOMs..." class="form-input w-64">
+          <button class="bg-indigo-600 text-white rounded-lg px-4 py-2 hover:bg-indigo-700 transition-colors" onclick="showBomModal()">Add New BOM</button>
+        </div>
+      </div>
+      <!-- Table for BOMs -->
+      <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-200 overflow-x-auto">
+        <table class="w-full text-sm text-left text-gray-500">
+          <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+            <tr>
+              <th scope="col" class="px-6 py-3">Product</th>
+              <th scope="col" class="px-6 py-3">Material</th>
+              <th scope="col" class="px-6 py-3">Qty / Unit</th>
+              <th scope="col" class="px-6 py-3">Material Rate</th>
+              <th scope="col" class="px-6 py-3">Cost / Unit</th>
+              <th scope="col" class="px-6 py-3">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="bom-table-body">
+            <!-- BOM rows will be rendered here -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- New Section: Product Combined Costs -->
+      <div class="mt-6">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="text-xl font-bold text-gray-800">Product Combined Costs</h2>
+        </div>
+        <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-200 overflow-x-auto">
+          <table class="w-full text-sm text-left text-gray-500">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+              <tr>
+                <th scope="col" class="px-6 py-3">Product</th>
+                <th scope="col" class="px-6 py-3">Total Cost per Unit</th>
+              </tr>
+            </thead>
+            <tbody id="combined-costs-table-body">
+              <!-- Combined costs will be rendered here -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Expenses Section -->
+    <section id="expenses" class="hidden fade">
+      <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold">Expenses</h1>
+        <div class="flex items-center gap-4">
+          <input type="text" id="expenses-search" placeholder="🔍 Search expenses..." class="form-input w-64">
+          <button class="bg-indigo-600 text-white rounded-lg px-4 py-2 hover:bg-indigo-700 transition-colors" onclick="showExpenseModal()">Add New Expense</button>
+          <button class="bg-green-600 text-white rounded-lg px-4 py-2 hover:bg-green-700 transition-colors" onclick="handleExpensesReportExports()">Export Expenses Report</button>
+        </div>
+      </div>
+      <!-- Table for Expenses -->
+      <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-200 overflow-x-auto">
+        <table class="w-full text-sm text-left text-gray-500">
+          <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+            <tr>
+              <th scope="col" class="px-6 py-3">Date</th>
+              <th scope="col" class="px-6 py-3">Category</th>
+              <th scope="col" class="px-6 py-3">Amount</th>
+              <th scope="col" class="px-6 py-3">Account</th>
+              <th scope="col" class="px-6 py-3">Description</th>
+              <th scope="col" class="px-6 py-3">Bill</th>
+              <th scope="col" class="px-6 py-3">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="expenses-table-body">
+            <!-- Expense rows will be rendered here -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+    <!-- Assets & Machines Section -->
+    <section id="assets" class="hidden fade">
+      <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold">Assets & Machines</h1>
+        <button class="bg-indigo-600 text-white rounded-lg px-4 py-2 hover:bg-indigo-700 transition-colors" onclick="showAssetModal()">Add New Asset</button>
+      </div>
+      <!-- Table for Assets -->
+      <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-200 overflow-x-auto">
+        <table class="w-full text-sm text-left text-gray-500">
+          <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+            <tr>
+              <th scope="col" class="px-6 py-3">Asset Name</th>
+              <th scope="col" class="px-6 py-3">Purchase Date</th>
+              <th scope="col" class="px-6 py-3">Purchase Price</th>
+              <th scope="col" class="px-6 py-3">Salvage Value</th>
+              <th scope="col" class="px-6 py-3">Useful Life (Years)</th>
+              <th scope="col" class="px-6 py-3">Depreciation (Per Year)</th>
+              <th scope="col" class="px-6 py-3">Book Value</th>
+              <th scope="col" class="px-6 py-3">Bill</th>
+              <th scope="col" class="px-6 py-3">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="assets-table-body">
+            <!-- Asset rows will be rendered here -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Accounts Section -->
+    <section id="accounts" class="hidden fade">
+      <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold">Accounts</h1>
+        <button class="bg-indigo-600 text-white rounded-lg px-4 py-2 hover:bg-indigo-700 transition-colors" onclick="showAccountModal()">Add New Account</button>
+      </div>
+      <!-- Table for Accounts -->
+      <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-200 overflow-x-auto">
+        <table class="w-full text-sm text-left text-gray-500">
+          <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+            <tr>
+              <th scope="col" class="px-6 py-3">Name</th>
+              <th scope="col" class="px-6 py-3">Type</th>
+              <th scope="col" class="px-6 py-3">Balance</th>
+              <th scope="col" class="px-6 py-3">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="accounts-table-body">
+            <!-- Account rows will be rendered here -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- P&L Section -->
+    <section id="pnl" class="hidden fade">
+      <h1 class="text-2xl font-bold mb-6">Profit & Loss Statement</h1>
+      
+      <!-- Month Selector -->
+      <div class="mb-6">
+        <label for="pnl-month-selector" class="block text-sm font-medium text-gray-700 mb-2">Select Month:</label>
+        <select id="pnl-month-selector" class="form-select w-64"></select>
+      </div>
+      
+      <!-- Current Month P&L -->
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200 space-y-4 mb-6">
+        <h2 class="text-xl font-bold mb-4">Profit & Loss for <span id="pnl-month-name">Selected Month</span></h2>
+        <div class="text-lg font-bold">Revenue</div>
+        <div class="flex justify-between items-center">
+          <span class="text-gray-600">Total Sales:</span>
+          <span class="font-bold text-gray-900" id="pnl-total-sales">PKR 0</span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-gray-600">COGS (Cost of Goods Sold):</span>
+          <span class="font-bold text-gray-900" id="pnl-cogs">PKR 0</span>
+        </div>
+        <div class="border-t border-gray-200 py-2 font-bold flex justify-between items-center">
+          <span>Gross Profit:</span>
+          <span id="pnl-gross-profit">PKR 0</span>
+        </div>
+
+        <div class="text-lg font-bold mt-6">Expenses</div>
+        <div class="flex justify-between items-center">
+          <span class="text-gray-600">Operating Expenses:</span>
+          <span class="font-bold text-gray-900" id="pnl-operating-expenses">PKR 0</span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-gray-600">Depreciation Expense:</span>
+          <span class="font-bold text-gray-900" id="pnl-depreciation-expense">PKR 0</span>
+        </div>
+        <div class="border-t border-gray-200 py-2 font-bold flex justify-between items-center">
+          <span>Total Expenses:</span>
+          <span id="pnl-total-expenses">PKR 0</span>
+        </div>
+
+        <div class="border-t-2 border-indigo-600 pt-4 text-xl font-bold flex justify-between items-center">
+          <span>Net Profit:</span>
+          <span id="pnl-net-profit">PKR 0</span>
+        </div>
+      </div>
+      
+      <!-- Full Year Monthly Report -->
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+        <h2 class="text-xl font-bold mb-4">Full Year Monthly Report</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left text-gray-500">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+              <tr>
+                <th scope="col" class="px-4 py-3">Month</th>
+                <th scope="col" class="px-4 py-3">Total Sales</th>
+                <th scope="col" class="px-4 py-3">COGS</th>
+                <th scope="col" class="px-4 py-3">Gross Profit</th>
+                <th scope="col" class="px-4 py-3">Operating Expenses</th>
+                <th scope="col" class="px-4 py-3">Depreciation</th>
+                <th scope="col" class="px-4 py-3">Total Expenses</th>
+                <th scope="col" class="px-4 py-3">Net Profit</th>
+              </tr>
+            </thead>
+            <tbody id="pnl-monthly-report-body">
+              <!-- Monthly report rows will be rendered here -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Balances Section -->
+    <section id="balances" class="hidden fade">
+      <h1 class="text-2xl font-bold mb-6">Balances</h1>
+      <!-- Accounts Balances -->
+      <h2 class="text-xl font-bold text-gray-800 mb-4">Accounts Balances</h2>
+      <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-200 overflow-x-auto">
+        <table class="w-full text-sm text-left text-gray-500">
+          <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+            <tr>
+              <th scope="col" class="px-6 py-3">Account Name</th>
+              <th scope="col" class="px-6 py-3">Balance</th>
+            </tr>
+          </thead>
+          <tbody id="balances-table-body">
+            <!-- Balances rows will be rendered here -->
+          </tbody>
+        </table>
+      </div>
+      <!-- Receivables (from Sales) -->
+      <h2 class="text-xl font-bold text-gray-800 mt-6 mb-4">Receivables (Sales)</h2>
+      <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-200 overflow-x-auto">
+        <table class="w-full text-sm text-left text-gray-500">
+          <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+            <tr>
+              <th scope="col" class="px-6 py-3">Customer</th>
+              <th scope="col" class="px-6 py-3">Outstanding Balance</th>
+              <th scope="col" class="px-6 py-3">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="receivables-table-body">
+            <!-- Receivables rows will be rendered here -->
+          </tbody>
+        </table>
+      </div>
+      <!-- Payables (to Suppliers) -->
+      <h2 class="text-xl font-bold text-gray-800 mt-6 mb-4">Payables (Purchases)</h2>
+      <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-200 overflow-x-auto">
+        <table class="w-full text-sm text-left text-gray-500">
+          <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+            <tr>
+              <th scope="col" class="px-6 py-3">Supplier</th>
+              <th scope="col" class="px-6 py-3">Outstanding Balance</th>
+              <th scope="col" class="px-6 py-3">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="payables-table-body">
+            <!-- Payables rows will be rendered here -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Users Section -->
+    <section id="users" class="hidden fade">
+      <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold">Users</h1>
+        <button class="bg-indigo-600 text-white rounded-lg px-4 py-2 hover:bg-indigo-700 transition-colors" onclick="showUserModal()">Add New User</button>
+      </div>
+      <!-- Table for Users -->
+      <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-200 overflow-x-auto">
+        <table class="w-full text-sm text-left text-gray-500">
+          <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+            <tr>
+              <th scope="col" class="px-6 py-3">Username</th>
+              <th scope="col" class="px-6 py-3">Name</th>
+              <th scope="col" class="px-6 py-3">Role</th>
+              <th scope="col" class="px-6 py-3">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="users-table-body">
+            <!-- User rows will be rendered here -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Roles Section -->
+    <section id="roles" class="hidden fade">
+      <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold">Roles</h1>
+        <button class="bg-indigo-600 text-white rounded-lg px-4 py-2 hover:bg-indigo-700 transition-colors" onclick="showRoleModal()">Add New Role</button>
+      </div>
+      <!-- Table for Roles -->
+      <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-200 overflow-x-auto">
+        <table class="w-full text-sm text-left text-gray-500">
+          <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+            <tr>
+              <th scope="col" class="px-6 py-3">Role Name</th>
+              <th scope="col" class="px-6 py-3">Permissions</th>
+              <th scope="col" class="px-6 py-3">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="roles-table-body">
+            <!-- Role rows will be rendered here -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  
+  <!-- Login Modal -->
+  <div id="login-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <h2 class="text-2xl font-bold text-center mb-4">Login</h2>
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label for="username" class="text-sm font-medium text-gray-700">Username</label>
+          <input type="text" id="username" name="username" class="form-input mt-1" required>
+        </div>
+        <div>
+          <label for="password" class="text-sm font-medium text-gray-700">Password</label>
+          <input type="password" id="password" name="password" class="form-input mt-1" required>
+        </div>
+        <button type="submit" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-lg font-medium hover:bg-indigo-700 transition-colors">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Sale Modal -->
+  <div id="sale-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-xl font-bold" id="sale-modal-title">Add New Sale</h2>
+        <button onclick="closeModal('sale-modal')" class="text-gray-400 hover:text-gray-600 transition-colors">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+      <form id="sale-form" class="space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="sale-date" class="form-label">Date</label>
+            <input type="date" id="sale-date" name="date" class="form-input" required>
+          </div>
+          <div>
+            <label for="sale-account" class="form-label">Account</label>
+            <select id="sale-account" name="account" class="form-select" required></select>
+          </div>
+        </div>
+        <div>
+          <label for="sale-customer" class="form-label">Customer</label>
+          <input type="text" id="sale-customer" name="customer" class="form-input" required>
+          <label for="sale-contact" class="form-label">Contact Number (Optional)</label>
+          <input type="tel" id="sale-contact" name="contactNumber" class="form-input" placeholder="Enter contact number">
+        </div>
+        <div>
+          <label for="sale-product" class="form-label">Product Name</label>
+          <div class="relative">
+            <input type="text" id="sale-product" name="productName" class="form-input pr-10" placeholder="Search or select product" required>
+            <div class="absolute inset-y-0 right-0 flex items-center pr-3">
+              <button type="button" onclick="showProductSearch()" class="text-gray-400 hover:text-gray-600">
+                <i data-lucide="search" class="w-5 h-5"></i>
+              </button>
+            </div>
+          </div>
+          <div id="product-search-results" class="hidden absolute z-10 w-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg max-h-60 overflow-y-auto">
+            <!-- Product search results will be populated here -->
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="sale-quantity" class="form-label">Quantity</label>
+            <input type="number" step="0.01" id="sale-quantity" name="quantity" class="form-input" min="0" required>
+          </div>
+          <div>
+            <label for="sale-price" class="form-label">Sale Price (Per Unit)</label>
+            <input type="number" step="0.01" id="sale-price" name="salePrice" class="form-input" required>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="sale-amount" class="form-label">Total Amount</label>
+            <input type="number" step="0.01" id="sale-amount" name="amount" class="form-input" readonly>
+          </div>
+          <div>
+            <label for="sale-received" class="form-label">Amount Received</label>
+            <input type="number" step="0.01" id="sale-received" name="received" class="form-input">
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <input type="checkbox" id="sale-is-paid" name="isPaid" class="form-checkbox">
+          <label for="sale-is-paid" class="text-sm">Full amount received</label>
+        </div>
+        <button type="submit" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-lg font-medium hover:bg-indigo-700 transition-colors">Save Sale</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Purchase Modal -->
+  <div id="purchase-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-xl font-bold" id="purchase-modal-title">Add New Purchase</h2>
+        <button onclick="closeModal('purchase-modal')" class="text-gray-400 hover:text-gray-600 transition-colors">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+      <form id="purchase-form" class="space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="purchase-date" class="form-label">Date</label>
+            <input type="date" id="purchase-date" name="date" class="form-input" required>
+          </div>
+          <div>
+            <label for="purchase-account" class="form-label">Account</label>
+            <select id="purchase-account" name="account" class="form-select" required></select>
+          </div>
+        </div>
+        <div>
+          <label for="purchase-supplier" class="form-label">Supplier</label>
+          <input type="text" id="purchase-supplier" name="supplier" class="form-input" required>
+        </div>
+        <div>
+          <label for="purchase-material" class="form-label">Material</label>
+          <div class="relative">
+            <input type="text" id="purchase-material" name="material" class="form-input pr-10" placeholder="Search or select material" required>
+            <div class="absolute inset-y-0 right-0 flex items-center pr-3">
+              <button type="button" onclick="showMaterialSearch()" class="text-gray-400 hover:text-gray-600">
+                <i data-lucide="search" class="w-5 h-5"></i>
+              </button>
+            </div>
+          </div>
+          <div id="material-search-results" class="hidden absolute z-10 w-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg max-h-60 overflow-y-auto">
+            <!-- Material search results will be populated here -->
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="purchase-qty" class="form-label">Quantity</label>
+            <input type="number" step="0.01" id="purchase-qty" name="qty" class="form-input" required>
+          </div>
+          <div>
+            <label for="purchase-rate" class="form-label">Rate (Per Unit)</label>
+            <input type="number" step="0.01" id="purchase-rate" name="rate" class="form-input" required>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="purchase-amount" class="form-label">Total Amount</label>
+            <input type="number" step="0.01" id="purchase-amount" name="amount" class="form-input" readonly>
+          </div>
+          <div>
+            <label for="purchase-paid-amount" class="form-label">Amount Paid</label>
+            <input type="number" step="0.01" id="purchase-paid-amount" name="paidAmount" class="form-input">
+          </div>
+        </div>
+        <div>
+          <label for="bill-upload" class="form-label">Upload Bill (Optional)</label>
+          <input type="file" id="bill-upload" name="bill-upload" class="form-file-input" accept=".pdf, .jpg, .png">
+        </div>
+        <button type="submit" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-lg font-medium hover:bg-indigo-700 transition-colors">Save Purchase</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Expense Modal -->
+  <div id="expense-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-xl font-bold" id="expense-modal-title">Add New Expense</h2>
+        <button onclick="closeModal('expense-modal')" class="text-gray-400 hover:text-gray-600 transition-colors">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+      <form id="expense-form" class="space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="expense-date" class="form-label">Date</label>
+            <input type="date" id="expense-date" name="date" class="form-input" required>
+          </div>
+          <div>
+            <label for="expense-account" class="form-label">Account</label>
+            <select id="expense-account" name="account" class="form-select" required></select>
+          </div>
+        </div>
+        <div>
+          <label for="expense-category" class="form-label">Category</label>
+          <input type="text" id="expense-category" name="category" class="form-input" required>
+        </div>
+        <div>
+          <label for="expense-amount" class="form-label">Amount</label>
+          <input type="number" step="0.01" id="expense-amount" name="amount" class="form-input" required>
+        </div>
+        <div>
+          <label for="expense-description" class="form-label">Description</label>
+          <textarea id="expense-description" name="description" class="form-input" rows="3"></textarea>
+        </div>
+        
+        <div class="col-span-2">
+          <label for="bill-upload" class="block text-sm font-medium text-gray-700 mb-1">Bill (Optional)</label>
+          <div class="flex items-center gap-2">
+            <input type="file" id="bill-upload" name="bill-upload" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-600 hover:file:bg-indigo-100" accept="image/*">
+          </div>
+        </div>
+        <button type="submit" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-lg font-medium hover:bg-indigo-700 transition-colors">Save Expense</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Asset Modal -->
+  <div id="asset-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-xl font-bold" id="asset-modal-title">Add New Asset</h2>
+        <button onclick="closeModal('asset-modal')" class="text-gray-400 hover:text-gray-600 transition-colors">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+      <form id="asset-form" class="space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="asset-name" class="form-label">Asset Name</label>
+            <input type="text" id="asset-name" name="assetName" class="form-input" required>
+          </div>
+          <div>
+            <label for="asset-purchase-date" class="form-label">Purchase Date</label>
+            <input type="date" id="asset-purchase-date" name="purchaseDate" class="form-input" required>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="asset-purchase-price" class="form-label">Purchase Price</label>
+            <input type="number" step="0.01" id="asset-purchase-price" name="purchasePrice" class="form-input" required>
+          </div>
+          <div>
+            <label for="asset-salvage-value" class="form-label">Salvage Value</label>
+            <input type="number" step="0.01" id="asset-salvage-value" name="salvageValue" class="form-input" required>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="asset-useful-life" class="form-label">Useful Life (Years)</label>
+            <input type="number" step="0.01" id="asset-useful-life" name="usefulLife" class="form-input" required>
+          </div>
+          <div>
+            <label for="asset-account" class="form-label">Account</label>
+            <select id="asset-account" name="account" class="form-select" required></select>
+          </div>
+        </div>
+        <div>
+          <label for="asset-bill" class="form-label">Upload Bill (Optional)</label>
+          <input type="file" id="asset-bill" name="bill" class="form-file-input" accept=".pdf, .jpg, .png">
+        </div>
+        <button type="submit" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-lg font-medium hover:bg-indigo-700 transition-colors">Save Asset</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- BOM Modal -->
+  <div id="bom-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-xl font-bold" id="bom-modal-title">Add New BOM</h2>
+        <button onclick="closeModal('bom-modal')" class="text-gray-400 hover:text-gray-600 transition-colors">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+      <form id="bom-form" class="space-y-4">
+        <div>
+          <label for="bom-product" class="form-label">Product Name</label>
+          <input type="text" id="bom-product" name="product" class="form-input" required>
+        </div>
+        <label for="bom-material" class="form-label">Material Name</label>
+          <div class="relative">
+            <input type="text" id="bom-material" name="material" placeholder="e.g., Wood, Plastic" class="form-input" required>
+            <div id="bom-material-search-results" class="search-results absolute z-10 w-full bg-white border border-gray-300 rounded-lg shadow-lg hidden"></div>
+          </div>
+        <div>
+          <label for="bom-qty-per" class="form-label">Quantity Per Unit</label>
+          <input type="number" step="0.01" id="bom-qty-per" name="qtyPer" class="form-input" required>
+        </div>
+        <button type="submit" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-lg font-medium hover:bg-indigo-700 transition-colors">Save BOM</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Account Modal -->
+  <div id="account-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-xl font-bold" id="account-modal-title">Add New Account</h2>
+        <button onclick="closeModal('account-modal')" class="text-gray-400 hover:text-gray-600 transition-colors">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+      <form id="account-form" class="space-y-4">
+        <div>
+          <label for="account-name" class="form-label">Account Name</label>
+          <input type="text" id="account-name" name="name" class="form-input" required>
+        </div>
+        <div>
+          <label for="account-type" class="form-label">Account Type</label>
+          <select id="account-type" name="type" class="form-select">
+            <option value="cash">Cash</option>
+            <option value="bank">Bank</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="account-balance" class="form-label">Opening Balance</label>
+          <input type="number" step="0.01" id="account-balance" name="balance" class="form-input" required>
+        </div>
+        <button type="submit" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-lg font-medium hover:bg-indigo-700 transition-colors">Save Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Receive Payment Modal -->
+  <div id="receive-payment-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-xl font-bold">Receive Payment</h2>
+        <button onclick="closeModal('receive-payment-modal')" class="text-gray-400 hover:text-gray-600 transition-colors">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+      <form id="receive-payment-form" class="space-y-4">
+        <div>
+          <label for="receive-payment-customer" class="form-label">Customer</label>
+          <input type="text" id="receive-payment-customer" name="customer" class="form-input" readonly>
+        </div>
+        <div>
+          <label for="receive-payment-amount" class="form-label">Amount Received</label>
+          <input type="number" step="0.01" id="receive-payment-amount" name="amount" class="form-input" required>
+        </div>
+        <div>
+          <label for="receive-payment-account" class="form-label">Account</label>
+          <select id="receive-payment-account" name="account" class="form-select" required></select>
+        </div>
+        <button type="submit" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-lg font-medium hover:bg-indigo-700 transition-colors">Receive</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Pay Supplier Modal -->
+  <div id="pay-supplier-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-xl font-bold">Pay Supplier</h2>
+        <button onclick="closeModal('pay-supplier-modal')" class="text-gray-400 hover:text-gray-600 transition-colors">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+      <form id="pay-supplier-form" class="space-y-4">
+        <div>
+          <label for="pay-supplier-name" class="form-label">Supplier</label>
+          <input type="text" id="pay-supplier-name" name="supplier" class="form-input" readonly>
+        </div>
+        <div>
+          <label for="pay-supplier-amount" class="form-label">Amount Paid</label>
+          <input type="number" step="0.01" id="pay-supplier-amount" name="amount" class="form-input" required>
+        </div>
+        <div>
+          <label for="pay-supplier-account" class="form-label">Account</label>
+          <select id="pay-supplier-account" name="account" class="form-select" required></select>
+        </div>
+        <button type="submit" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-lg font-medium hover:bg-indigo-700 transition-colors">Pay</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- User Modal -->
+  <div id="user-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-xl font-bold" id="user-modal-title">Add New User</h2>
+        <button onclick="closeModal('user-modal')" class="text-gray-400 hover:text-gray-600 transition-colors">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+      <form id="user-form" class="space-y-4">
+        <div>
+          <label for="user-username" class="form-label">Username</label>
+          <input type="text" id="user-username" name="username" class="form-input" required>
+        </div>
+        <div>
+          <label for="user-password" class="form-label">Password</label>
+          <input type="password" id="user-password" name="password" class="form-input">
+        </div>
+        <div>
+          <label for="user-name" class="form-label">Full Name</label>
+          <input type="text" id="user-name" name="name" class="form-input">
+        </div>
+        <div>
+          <label for="user-role" class="form-label">Role</label>
+          <select id="user-role" name="role" class="form-select" required></select>
+        </div>
+        <button type="submit" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-lg font-medium hover:bg-indigo-700 transition-colors">Save User</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Role Modal -->
+  <div id="role-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-xl font-bold" id="role-modal-title">Add New Role</h2>
+        <button onclick="closeModal('role-modal')" class="text-gray-400 hover:text-gray-600 transition-colors">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+      <form id="role-form" class="space-y-4">
+        <div>
+          <label for="role-name" class="form-label">Role Name</label>
+          <input type="text" id="role-name" name="name" class="form-input" required>
+        </div>
+        <div>
+          <h3 class="text-lg font-medium text-gray-700 mb-2">Permissions</h3>
+          <div id="permissions-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Checkboxes will be rendered here -->
+          </div>
+        </div>
+        <button type="submit" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-lg font-medium hover:bg-indigo-700 transition-colors">Save Role</button>
+      </form>
+    </div>
+  </div>
+  
+  <!-- Custom Confirm Modal -->
+  <div id="confirm-overlay" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-red-100">
+        <i data-lucide="alert-triangle" class="h-6 w-6 text-red-600"></i>
+      </div>
+      <div class="mt-3 text-center sm:mt-5">
+        <h3 class="text-lg leading-6 font-medium text-gray-900" id="confirm-title">Are you sure?</h3>
+        <div class="mt-2">
+            <p class="text-sm text-gray-500" id="confirm-body">Are you sure?</p>
+        </div>
+      </div>
+      <div class="mt-5 sm:mt-4 sm:flex sm:flex-row-reverse gap-3">
+        <button id="confirm-ok" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-red-600 text-base font-medium text-white hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 sm:w-auto sm:text-sm">
+          Yes, proceed
+        </button>
+        <button id="confirm-cancel" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:w-auto sm:text-sm">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Message Box -->
+  <div id="message-box" class="fixed top-4 right-4 z-50 p-4 rounded-lg shadow-lg text-sm transition-transform transform translate-x-full">
+    <div class="flex items-center gap-2">
+      <i id="message-icon" data-lucide="check-circle" class="w-5 h-5"></i>
+      <span id="message-text"></span>
+    </div>
+  </div>
+
+  <!-- JS Files -->
+  <script src="app.js"></script>
+  <script src="pdfExport.js"></script>
+  <script src="printReports.js"></script>
+</body>
+</html>
